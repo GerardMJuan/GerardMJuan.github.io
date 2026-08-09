@@ -2,36 +2,103 @@
 layout: default
 title: About
 permalink: /about/
+description: Who I am, what I work on, and how this site is built.
 ---
 
-## About Me
+# About
 
-I'm Gerard Martí Juan, a **Senior AI Researcher** at [Eden](https://eden.ai) and **Research Scientist** at [Universitat Pompeu Fabra - BCN Medtech](https://www.upf.edu/web/bcn-medtech), based in Barcelona, Spain.
+I'm Gerard Martí Juan. I work on machine learning and AI for medical images, and I have
+been kicking at the problem for a while now — first in Alzheimer's disease,
+then multiple sclerosis, and fetuses, (which are the least cooperative
+imaging subjects I have ever worked with). I work as a **Senior AI Researcher** at
+[Eden](https://eden.ai), building healthcare AI for the real world.
 
-My work focuses on developing advanced AI and machine learning solutions for medical imaging, with particular expertise in brain MRI analysis, neuroimaging, and healthcare AI applications. I have over 4 years of postdoctoral experience building end-to-end ML pipelines, deep learning models, and clinical decision support systems.
+<div class="about-gallery" aria-label="A few scenes from outside work">
+  <figure>
+    <img src="{{ '/images/about-kyoto.jpg' | relative_url }}"
+         alt="Gerard on a traditional Japanese street with a pagoda behind him"
+         decoding="async" />
+  </figure>
+  <figure>
+    <img src="{{ '/images/about-stadium.jpg' | relative_url }}"
+         alt="Gerard with his wife at Camp nou"
+         decoding="async" />
+  </figure>
+  <figure>
+    <img src="{{ '/images/about-tokyo.jpg' | relative_url }}"
+         alt="Tokyo"
+         decoding="async" />
+  </figure>
+</div>
 
-### Background
+## What I actually find interesting
 
-I completed my **Ph.D. in Information and Communication Technologies** at Universitat Pompeu Fabra in 2021 (Cum Laude), where my thesis focused on data-driven methods to characterize heterogeneity in Alzheimer's disease. Prior to that, I obtained an MSc in Computer Vision from Universitat Autònoma de Barcelona and a Bachelor's degree in Informatics Engineering from Universitat Politècnica de Catalunya.
+<!-- TODO(gerard): the two paragraphs below are a point of view I drafted from the
+     recurring themes in your own papers — multi-centric studies, quality control,
+     progression modelling. They are a plausible version of your opinions, not a
+     verified one. Rewrite them in your own words or delete them. -->
 
-### Research Interests
 
-- Medical image analysis and computer-aided diagnosis
-- Deep learning for neuroimaging (MRI, fMRI, diffusion MRI)
-- Disease progression modeling and predictive analytics
-- Multimodal data integration in healthcare
-- AI for radiology and clinical decision support
+Most of the interesting problems in medical imaging are outside the walls of academia.
+A model that reaches a good number on a curated benchmark and a model that survives
+contact with an owerworked radiology that wants systems that help their work
+are rarely the same model, and the gap between them is where the actual work is:
+data harmonisation, quality control, and actually understanding the final user's needs,
+and being able to translate that into the model's capabilities. This is a very hard problem,
+but it is the one that gives better returns on performance and impact than any other.
 
-### This Blog
+## Background
 
-I use this blog to share insights from my research, tutorials on machine learning and medical imaging, and solutions to technical challenges I encounter in my work. Feel free to explore the [blog posts]({{ site.baseurl }}/) or check out my [publications]({{ site.baseurl }}/publications/).
+I did my **Ph.D. in Information and Communication Technologies** at Universitat
+Pompeu Fabra, finishing in 2021 *Cum Laude*, on data-driven methods for
+characterising heterogeneity in Alzheimer's disease — essentially, on the fact
+that "Alzheimer's disease" describes a lot of rather different-looking brains.
+Before that, an MSc in Computer Vision at Universitat Autònoma de Barcelona and a
+BSc in Informatics Engineering at Universitat Politècnica de Catalunya.
 
-### Contact
+## Personal
 
-The best way to reach me is via email at [gerardmartijuan@gmail.com](mailto:gerardmartijuan@gmail.com).
+Outside my work, I like to spend time with my wife, read and play interesting books and games,
+and follow the (mis)fortunes of FC Barcelona, going to matches whenever I can.
 
-You can also find me on:
+## Elsewhere
+
 - [GitHub](https://github.com/GerardMJuan)
-- [LinkedIn](https://linkedin.com/in/gerardmjuan)
 - [Google Scholar](https://scholar.google.com/citations?user=9Qzpt7kAAAAJ)
 - [ORCiD](https://orcid.org/0000-0003-4729-7182)
+- [LinkedIn](https://linkedin.com/in/gerardmjuan)
+
+The best way to reach me is email:
+[gerardmartijuan(at)gmail.com](mailto:gerardmartijuan@gmail.com).
+
+### Colophon {#colophon}
+
+This site is a [Jekyll](https://jekyllrb.com/) build on GitHub Pages. It started
+life as [Jekyll Now](https://github.com/barryclark/jekyll-now) years ago; by now
+every layout, include and stylesheet has been rewritten, but the original
+attribution stays in the page source where it belongs.
+
+A few deliberate choices:
+
+- **No trackers, no analytics, no cookies.** I have no idea who visits, and I like it
+  that way. Two scripts do still come from a CDN: the search index loads from unpkg
+  the first time you focus the search box, and the pages with charts or equations
+  pull those libraries from jsDelivr. Everything else is served from here.
+- **No JavaScript frameworks.** Dark mode is a set of CSS custom properties plus a
+  handful of lines of vanilla JS.
+- **Type is [Newsreader](https://github.com/productiontype/Newsreader)**, an
+  open-licence variable serif, self-hosted rather than pulled from Google Fonts.
+- **Icons are inline SVG.** The CV page used to load Font Awesome, Google Fonts and a
+  284 KB icon webfont to draw five contact links. Now it loads nothing.
+- **[Publications]({{ '/publications/' | relative_url }}) come from one YAML file**
+  that renders both the list and the timeline chart above it, so the two cannot
+  drift apart.
+- **CI does the nagging.** Every push runs a small Python validator that checks
+  internal links, missing image alt text, duplicate element IDs and malformed
+  chart data, so the site fails loudly rather than quietly.
+- **AI-native infrastructure.** Code is supported by my good pals Claude and GPT Sol, who helps debug and write
+the site's code. However, writing is all me.
+
+The whole thing is
+[on GitHub](https://github.com/GerardMJuan/GerardMJuan.github.io) if you want to
+take anything from it.
