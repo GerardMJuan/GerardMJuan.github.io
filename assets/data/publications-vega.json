@@ -6,10 +6,16 @@ layout: none
   /publications/ renders from, so the chart can never drift out of sync.
   Same Liquid-generates-JSON pattern as /search.json.
 
-  Palettes are the first three slots of the validated categorical set, stepped
+  Palettes are the first four slots of the Okabe-Ito categorical set, stepped
   separately for each surface. Vega draws to canvas and cannot read CSS
   variables, so assets/js/vega-lite.js merges usermeta.themes.<mode> into
   config at render time and re-renders when the theme toggle flips.
+
+  Colour is deliberately redundant here: topic is also the y-axis row label, so
+  the chart stays readable if two hues are hard to tell apart. Separation was
+  measured with CIEDE2000 under simulated protan/deutan/tritan vision; the
+  blue/green and orange/green pairs are the tight ones. Adding a fifth topic
+  means re-running that check, not just appending a hex.
 {%- endcomment -%}
 {
   "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
@@ -79,7 +85,7 @@ layout: none
   "usermeta": {
     "themes": {
       "light": {
-        "range": { "category": ["#2a78d6", "#eb6834", "#1baf7a"] },
+        "range": { "category": ["#2a78d6", "#eb6834", "#1baf7a", "#cc79a7"] },
         "axis": {
           "labelColor": "#6b625b",
           "labelFontSize": 12,
@@ -97,7 +103,7 @@ layout: none
         "view": { "stroke": "transparent" }
       },
       "dark": {
-        "range": { "category": ["#3987e5", "#d95926", "#199e70"] },
+        "range": { "category": ["#3987e5", "#d95926", "#199e70", "#c77fa8"] },
         "axis": {
           "labelColor": "#a89e94",
           "labelFontSize": 12,

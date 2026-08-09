@@ -638,46 +638,6 @@ footer {
   }
 }
 
-.hero-cta {
-  display: flex;
-  gap: 0.75rem;
-  flex-wrap: wrap;
-}
-
-.btn {
-  display: inline-block;
-  padding: 0.6rem 1.25rem;
-  border-radius: var(--radius);
-  font-family: var(--font-sans);
-  font-size: 0.9rem;
-  font-weight: 600;
-  text-decoration: none;
-  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
-}
-
-.btn-primary {
-  background-color: var(--accent);
-  color: var(--accent-contrast);
-  border: 1px solid var(--accent);
-
-  &:hover {
-    background-color: var(--accent-hover);
-    border-color: var(--accent-hover);
-    color: var(--accent-contrast);
-  }
-}
-
-.btn-secondary {
-  background-color: transparent;
-  color: var(--accent);
-  border: 1px solid var(--border-strong);
-
-  &:hover {
-    border-color: var(--accent);
-    color: var(--accent-hover);
-  }
-}
-
 .section-header {
   display: flex;
   align-items: baseline;
@@ -694,6 +654,50 @@ footer {
   font-size: 0.95rem;
 }
 
+// A small visual break between the professional introduction and the working
+// sections. The mixed orientations keep the gallery feeling collected rather
+// than like a uniform card grid.
+.about-gallery {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 2.75rem 0 3rem;
+
+  figure {
+    margin: 0;
+    overflow: hidden;
+    border-radius: var(--radius-lg);
+    background: var(--bg-subtle);
+    box-shadow: var(--shadow);
+
+    &:nth-child(1) {
+      grid-column: span 5;
+      grid-row: span 2;
+    }
+
+    &:nth-child(2),
+    &:nth-child(3) {
+      grid-column: span 7;
+    }
+  }
+
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  figure:nth-child(1) img {
+    aspect-ratio: 3 / 4;
+  }
+
+  figure:nth-child(2) img,
+  figure:nth-child(3) img {
+    aspect-ratio: 4 / 3;
+  }
+}
+
 @include mobile {
   .hero {
     padding: 0.5rem 0 2rem;
@@ -706,6 +710,17 @@ footer {
 
   .hero-title {
     font-size: 1.85rem;
+  }
+
+  .about-gallery {
+    grid-template-columns: 1fr;
+    gap: 0.85rem;
+    margin: 2rem 0 2.5rem;
+
+    figure:nth-child(n) {
+      grid-column: auto;
+      grid-row: auto;
+    }
   }
 
   body {

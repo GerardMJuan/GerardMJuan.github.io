@@ -6,7 +6,7 @@ Personal website, research notes, projects, and blog posts. The site is built wi
 
 - For quick Markdown edits, open the repository in [github.dev](https://github.dev) by pressing a period on GitHub.
 - For a local preview and a terminal, create a GitHub Codespace. The repository includes a Jekyll dev-container configuration.
-- In the Codespace, run <code>bundle exec jekyll serve --livereload</code> and open the forwarded port 4000.
+- For a repeatable preview of any checked-out branch, follow [the local development guide](docs/LOCAL_DEVELOPMENT.md).
 
 ## Content workflow
 
@@ -22,10 +22,13 @@ Personal website, research notes, projects, and blog posts. The site is built wi
 
 To refresh from Google Scholar (which has no API and blocks scripted access), export BibTeX from the profile and convert it:
 
-    python3 scripts/import_bibtex.py citations.bib --merge _data/publications.yml > /tmp/pubs.yml
+    uv run --no-project scripts/import_bibtex.py citations.bib --merge _data/publications.yml > /tmp/pubs.yml
     mv /tmp/pubs.yml _data/publications.yml
 
 <code>--merge</code> carries over the <code>topic:</code> values, which BibTeX does not contain and which colour the chart.
+The importer regression checks cover protected titles and braced consortium authors:
+
+    uv run --no-project scripts/test_import_bibtex.py
 
 ### Design tokens
 
@@ -56,9 +59,7 @@ Pull requests build and validate the site but do not publish it. A push to the d
 
 The CI validator checks JSON data, chart-spec references, Mermaid blocks, generated HTML, local links, duplicate IDs, image alt text, and generated search JSON.
 
-## Local commands
+## Local development
 
-    bundle install
-    bundle exec jekyll serve --livereload
-    bundle exec jekyll build
-    python scripts/validate_site.py --site ./_site
+See [docs/LOCAL_DEVELOPMENT.md](docs/LOCAL_DEVELOPMENT.md) for branch switching,
+Ruby setup, live preview, validation, concurrent worktrees, and troubleshooting.

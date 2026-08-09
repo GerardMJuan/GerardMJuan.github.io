@@ -7,15 +7,29 @@ description: Who I am, what I work on, and how this site is built.
 
 # About
 
-I'm Gerard Martí Juan. I work on machine learning for medical images, and I have
-been pointing it at brains for about a decade now — first in Alzheimer's disease,
-then multiple sclerosis, and currently in fetuses, which are the least cooperative
-imaging subjects I have ever worked with.
+I'm Gerard Martí Juan. I work on machine learning and AI for medical images, and I have
+been kicking at the problem for a while now — first in Alzheimer's disease,
+then multiple sclerosis, and fetuses, (which are the least cooperative
+imaging subjects I have ever worked with). I work as a **Senior AI Researcher** at
+[Eden](https://eden.ai), building healthcare AI for the real world.
 
-Day to day that means two things: I'm a **Senior AI Researcher** at
-[Eden](https://eden.ai), building healthcare AI, and a **Research Scientist** at
-[UPF BCN MedTech](https://www.upf.edu/web/bcn-medtech) in Barcelona, working on
-fetal brain MRI.
+<div class="about-gallery" aria-label="A few scenes from outside work">
+  <figure>
+    <img src="{{ '/images/about-kyoto.jpg' | relative_url }}"
+         alt="Gerard on a traditional Japanese street with a pagoda behind him"
+         decoding="async" />
+  </figure>
+  <figure>
+    <img src="{{ '/images/about-stadium.jpg' | relative_url }}"
+         alt="Gerard with his wife at Camp nou"
+         decoding="async" />
+  </figure>
+  <figure>
+    <img src="{{ '/images/about-tokyo.jpg' | relative_url }}"
+         alt="Tokyo"
+         decoding="async" />
+  </figure>
+</div>
 
 ## What I actually find interesting
 
@@ -24,16 +38,14 @@ fetal brain MRI.
      progression modelling. They are a plausible version of your opinions, not a
      verified one. Rewrite them in your own words or delete them. -->
 
-Most of the interesting problems in medical imaging are not modelling problems.
-A model that reaches a good number on a curated benchmark and a model that survives
-contact with a second hospital's scanner are rarely the same model, and the gap
-between them is where the actual work is: harmonisation, quality control, missing
-modalities, and the awkward fact that clinical data is longitudinal, irregular,
-and full of holes.
 
-I also think we under-invest in the boring infrastructure — reproducible pipelines,
-sane preprocessing, honest validation — relative to how much of the final result
-depends on it. A lot of my published work is, one way or another, about that.
+Most of the interesting problems in medical imaging are outside the walls of academia.
+A model that reaches a good number on a curated benchmark and a model that survives
+contact with an owerworked radiology that wants systems that help their work
+are rarely the same model, and the gap between them is where the actual work is:
+data harmonisation, quality control, and actually understanding the final user's needs,
+and being able to translate that into the model's capabilities. This is a very hard problem,
+but it is the one that gives better returns on performance and impact than any other.
 
 ## Background
 
@@ -44,18 +56,10 @@ that "Alzheimer's disease" describes a lot of rather different-looking brains.
 Before that, an MSc in Computer Vision at Universitat Autònoma de Barcelona and a
 BSc in Informatics Engineering at Universitat Politècnica de Catalunya.
 
-Things I work with regularly: brain MRI (structural, functional, diffusion),
-disease progression modelling, multimodal data integration, and the pipeline
-plumbing that holds all of it together.
+## Personal
 
-<!-- TODO(gerard): a paragraph of non-work personality goes a long way here, and I
-     could not write it for you without inventing things. A few shapes that tend
-     to work — pick one:
-       - what you do away from a screen (a sport, cooking, music, the mountains)
-       - what you are reading or playing right now, and whether you'd recommend it
-       - something you have changed your mind about in the last few years
-       - why Barcelona, if there is a story there
-     Two or three sentences is plenty. -->
+Outside my work, I like to spend time with my wife, read and play interesting books and games,
+and follow the (mis)fortunes of FC Barcelona, going to matches whenever I can.
 
 ## Elsewhere
 
@@ -65,9 +69,9 @@ plumbing that holds all of it together.
 - [LinkedIn](https://linkedin.com/in/gerardmjuan)
 
 The best way to reach me is email:
-[gerardmartijuan@gmail.com](mailto:gerardmartijuan@gmail.com).
+[gerardmartijuan(at)gmail.com](mailto:gerardmartijuan@gmail.com).
 
-## Colophon {#colophon}
+### Colophon {#colophon}
 
 This site is a [Jekyll](https://jekyllrb.com/) build on GitHub Pages. It started
 life as [Jekyll Now](https://github.com/barryclark/jekyll-now) years ago; by now
@@ -92,6 +96,8 @@ A few deliberate choices:
 - **CI does the nagging.** Every push runs a small Python validator that checks
   internal links, missing image alt text, duplicate element IDs and malformed
   chart data, so the site fails loudly rather than quietly.
+- **AI-native infrastructure.** Code is supported by my good pals Claude and GPT Sol, who helps debug and write
+the site's code. However, writing is all me.
 
 The whole thing is
 [on GitHub](https://github.com/GerardMJuan/GerardMJuan.github.io) if you want to

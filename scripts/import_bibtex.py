@@ -7,7 +7,7 @@ supported path is a manual export:
     1. Open your Scholar profile, tick the papers you want (or the header
        checkbox for all of them).
     2. Export -> BibTeX, and save the file as citations.bib.
-    3. python3 scripts/import_bibtex.py citations.bib > _data/publications.yml
+    3. uv run --no-project scripts/import_bibtex.py citations.bib > _data/publications.yml
 
 BibTeX carries no topic, so every entry comes out with `topic: uncategorised`.
 Assign real topics afterwards and keep the `topics:` map at the top in sync —
@@ -16,7 +16,7 @@ that field is what colours the timeline chart.
 Existing topic assignments are preserved: pass the current data file with
 --merge and any entry whose title already appears there keeps its topic.
 
-    python3 scripts/import_bibtex.py citations.bib --merge _data/publications.yml
+    uv run --no-project scripts/import_bibtex.py citations.bib --merge _data/publications.yml
 """
 
 from __future__ import annotations
@@ -34,6 +34,7 @@ TYPE_MAP = {
     "incollection": "conference",
     "proceedings": "conference",
     "book": "book",
+    "inbook": "conference",
     "phdthesis": "thesis",
     "mastersthesis": "thesis",
     "techreport": "preprint",
@@ -53,12 +54,19 @@ LATEX_ACCENTS = {
     r"\^a": "â", r"\^e": "ê", r"\^i": "î", r"\^o": "ô", r"\^u": "û",
     r"\ss": "ß", r"\&": "&", r"\%": "%", r"\_": "_", r"\$": "$",
     "--": "–",
+    # Wiley writes Martí‐Juan with U+2010, which looks identical to a hyphen
+    # but does not match the self_names list, so the name is never emphasised.
+    "‐": "-", "‑": "-",
 }
 
 
 def clean(value: str) -> str:
     """Undo the LaTeX-isms Scholar exports, and collapse whitespace."""
     value = value.strip().strip(",").strip()
+
+    # Crossref serves JATS-flavoured titles: APOE arrives wrapped in <scp> and
+    # the ε4 in <b><i>. Left alone it renders as literal markup on the page.
+    value = re.sub(r"<[^>]+>", "", value)
 
     # {Protected Capitals} -> Protected Capitals, innermost braces first.
     for _ in range(6):
@@ -76,10 +84,27 @@ def clean(value: str) -> str:
 def format_authors(raw: str) -> str:
     """'Last, First and Other, Name' -> 'Last, F., Other, N.'"""
     people = []
+
+    # Consortium authors (ADNI, the ALFA Study) carry a bare `name` in Crossref
+    # with no given/family, so the BibTeX comes back with an empty slot and a
+    # dangling "and". Without this it parses as a person and the previous
+    # author picks up a stray initial: "Piella, G. a."
+    raw = re.sub(r"(?:^\s*and\s+|\s+and\s*$)", "", raw)
+
     for person in re.split(r"\s+and\s+", raw):
         person = person.strip()
         if not person:
             continue
+
+        # BibTeX protects consortium authors with an extra pair of braces,
+        # because they are a literal group name rather than a person. Keep the
+        # group intact instead of inventing initials from its last two words.
+        group = re.fullmatch(r"\{(.+)\}", person, flags=re.DOTALL)
+        if group:
+            people.append(clean(group.group(1)))
+            continue
+
+        person = clean(person)
 
         if "," in person:
             last, _, first = person.partition(",")
@@ -204,7 +229,7 @@ def to_record(fields: dict) -> dict | None:
 
     return {
         "title": title,
-        "authors": format_authors(clean(fields.get("author", ""))),
+        "authors": format_authors(fields.get("author", "")),
         "venue": venue,
         "details": ", ".join(bits),
         "year": int(year) if year.isdigit() else 0,
@@ -277,6 +302,7 @@ def main() -> int:
         "",
         "self_names:",
         '  - "Martí-Juan, G."',
+        '  - "Martí Juan, G."',
         '  - "Martí, G."',
         "",
         "# Add a label for every topic used below; these colour the timeline chart.",
