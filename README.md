@@ -14,7 +14,7 @@ Personal website, research notes, projects, and blog posts. The site is built wi
 - Keep unfinished posts in <code>_drafts/</code> until they are ready.
 - Update the profile and CV in <code>blog/about.md</code> and <code>blog/cv.md</code>.
 - Add navigation items in <code>_data/navigation.yml</code>. The nav is deliberately short; <code>/lab/</code> is unlisted.
-- Project pages still work from <code>_projects/</code> (permalink <code>/projects/:name/</code>), but there is no index page linking them.
+- Update the selected project cards in <code>_data/projects.yml</code>; <code>/projects/</code> renders that list. Long-form project pages can still live under <code>_projects/</code>.
 
 ### Publications
 

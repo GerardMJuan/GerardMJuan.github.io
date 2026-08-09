@@ -1,0 +1,85 @@
+# Selected public work shown on the Projects page. Keep the list intentionally short.
+- title: "MC-RVAE"
+  topic: "Alzheimer’s disease"
+  year: 2023
+  featured: true
+  description: "A multi-channel recurrent variational autoencoder for modelling multimodal Alzheimer’s disease progression from incomplete longitudinal data."
+  publication_note: "Research code supporting a 2023 NeuroImage paper."
+  image: "/images/projects/rnn-vae.png"
+  image_width: 1492
+  image_height: 593
+  image_alt: "Graphical abstract showing the MC-RVAE data, model architecture and reconstructed Alzheimer’s disease trajectories"
+  repository: "https://github.com/GerardMJuan/RNN-VAE"
+  links:
+    - label: "GitHub"
+      url: "https://github.com/GerardMJuan/RNN-VAE"
+    - label: "Associated paper"
+      url: "https://doi.org/10.1016/j.neuroimage.2023.119892"
+
+- title: "Fetpype"
+  topic: "Fetal MRI"
+  year: 2026
+  description: "A collaborative, BIDS-aware pipeline for reproducible fetal brain MRI analysis, to which I contributed processing features and documentation."
+  publication_note: "Described in a 2026 Journal of Open Source Software paper."
+  image: "/images/projects/fetpype.png"
+  image_width: 877
+  image_height: 283
+  image_alt: "Fetpype workflow from fetal MRI acquisition through reconstruction, segmentation and cortical surface extraction"
+  repository: "https://github.com/fetpype/fetpype"
+  links:
+    - label: "GitHub"
+      url: "https://github.com/fetpype/fetpype"
+    - label: "Documentation"
+      url: "https://fetpype.github.io/fetpype/"
+    - label: "Associated paper"
+      url: "https://doi.org/10.21105/joss.10278"
+
+- title: "Optic nerve lesion detection"
+  topic: "Multiple sclerosis"
+  year: 2022
+  description: "An interpretable 3D CNN for detecting optic nerve lesions in MRI, evaluated on two independent multiple-sclerosis cohorts."
+  publication_note: "Research code supporting a 2022 NeuroImage: Clinical paper."
+  image: "/images/projects/optic-nerve-3dcnn.png"
+  image_width: 1600
+  image_height: 638
+  image_alt: "Graphical abstract showing the optic nerve MRI input, 3D CNN architecture, validation results and saliency map"
+  repository: "https://github.com/GerardMJuan/optic-nerve-3dcnn-ms"
+  links:
+    - label: "GitHub"
+      url: "https://github.com/GerardMJuan/optic-nerve-3dcnn-ms"
+    - label: "Associated paper"
+      url: "https://doi.org/10.1016/j.nicl.2022.103187"
+
+- title: "Graph Network Markers"
+  topic: "Multiple sclerosis"
+  year: 2024
+  description: "Code for extracting and analysing structural and functional brain-connectivity markers in multicentre multiple-sclerosis cohorts."
+  publication_note: "Analysis code supporting a 2024 Network Neuroscience paper."
+  image: "/images/projects/graph-network-markers.svg"
+  image_width: 1200
+  image_height: 675
+  image_alt: "Illustration of structural and functional brain networks with connections within and between hemispheres"
+  repository: "https://github.com/GerardMJuan/GraphNetworkMarkers"
+  links:
+    - label: "GitHub"
+      url: "https://github.com/GerardMJuan/GraphNetworkMarkers"
+    - label: "Associated paper"
+      url: "https://doi.org/10.1162/netn_a_00404"
+
+- title: "SIMLR-AD"
+  topic: "Alzheimer’s disease"
+  year: 2019
+  description: "Unsupervised multiple-kernel clustering of blood-marker profiles to reveal distinct Alzheimer’s disease imaging phenotypes."
+  publication_note: "Research code supporting a 2019 PLOS ONE paper."
+  image: "/images/projects/simlr-ad.png"
+  image_width: 734
+  image_height: 587
+  image_alt: "Similarity matrices and two-dimensional projections showing four clusters identified by CIMLR"
+  repository: "https://github.com/GerardMJuan/simlr-ad"
+  links:
+    - label: "GitHub"
+      url: "https://github.com/GerardMJuan/simlr-ad"
+    - label: "Project page"
+      url: "https://gerardmjuan.github.io/simlr-ad/"
+    - label: "Associated paper"
+      url: "https://doi.org/10.1371/journal.pone.0211121"
