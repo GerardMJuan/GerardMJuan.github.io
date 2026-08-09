@@ -60,8 +60,8 @@ plugins:
   - jekyll-feed
   - jekyll-sitemap
 
-# No index page links here any more, but the collection stays wired up so
-# projects can come back as Markdown files without touching config.
+# The selected-project index is data-driven from _data/projects.yml. This
+# collection remains available for future long-form project pages.
 collections:
   projects:
     output: true
